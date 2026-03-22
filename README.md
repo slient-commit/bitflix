@@ -1,6 +1,6 @@
 # Bitflix
 
-A full-stack streaming platform built with Angular, Express.js, and Electron.
+A full-stack streaming platform built with Angular, Express.js, and Electron. Content is streamed in real-time from torrent magnet links using WebTorrent, with no need to download files beforehand.
 
 ## Screenshots
 
