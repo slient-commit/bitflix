@@ -1,0 +1,51 @@
+<div class="filter-container">
+  <div class="filter-row">
+    <div class="filter-group">
+      <label for="title-filter">Title</label>
+      <input
+        [(ngModel)]="title"
+        type="text"
+        id="title-filter"
+        placeholder="Search title..."
+      />
+    </div>
+
+    <div class="filter-group">
+      <label for="cast-filter">Cast</label>
+      <input
+        [(ngModel)]="cast_name"
+        type="text"
+        id="cast-filter"
+        placeholder="Actor name..."
+      />
+    </div>
+
+    <div class="filter-group">
+      <label for="genre-filter">Genre</label>
+      <select id="genre-filter" [(ngModel)]="genre_id">
+        <option value="" selected>All genres</option>
+        <option *ngFor="let g of genres" [value]="g.id">
+          {{ firstUpperCase(g.name) }}
+        </option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="year-filter">Year</label>
+      <input
+        [(ngModel)]="year"
+        type="number"
+        id="year-filter"
+        placeholder="e.g. 2024"
+        min="1900"
+        max="2030"
+      />
+    </div>
+
+    <div class="filter-group filter-action">
+      <button type="submit" class="filter-button" (click)="applyFilters()">
+        Search
+      </button>
+    </div>
+  </div>
+</div>

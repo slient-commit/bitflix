@@ -1,0 +1,12 @@
+<a class="movie-card" (click)="openModal(item)">
+  <div class="poster-wrapper">
+    <img src="{{ item.poster_url }}" alt="{{ item.title }}" />
+    <div class="progress-bar" *ngIf="progress > 0">
+      <div class="progress-fill" [style.width.%]="progress"></div>
+    </div>
+  </div>
+  <div class="movie-info">
+    <h3>{{ item.title }}</h3>
+    <p>{{ getGenre(item) }}</p>
+  </div>
+</a>

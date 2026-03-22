@@ -1,0 +1,38 @@
+<header class="header">
+  <div class="logo">BITFLIX</div>
+  <nav class="nav">
+    <ul>
+      <li><a [routerLink]="['/']">Home</a></li>
+      <li><a [routerLink]="['/series']">TV Shows</a></li>
+      <li><a [routerLink]="['/movies']">Movies</a></li>
+      <li><a [routerLink]="['/my-lists']" *ngIf="user">My List</a></li>
+      <li><a style="color: gray" *ngIf="!user">My List</a></li>
+    </ul>
+  </nav>
+  <div class="profile">
+    <!-- Guest: show sign in button -->
+    <ng-container *ngIf="!user">
+      <button class="sign-in-btn" (click)="openAuth()">Sign In</button>
+    </ng-container>
+
+    <!-- Logged in: show avatar + dropdown -->
+    <ng-container *ngIf="user">
+      <div class="user-menu" (click)="toggleDropdown()">
+        <img
+          src="https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png"
+          alt="Profile"
+          class="profile-icon"
+        />
+        <span class="username">{{ user.username }}</span>
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
+          <path d="M7 10l5 5 5-5z"/>
+        </svg>
+      </div>
+      <div class="dropdown" *ngIf="showDropdown">
+        <button (click)="logout()">Sign Out</button>
+      </div>
+    </ng-container>
+  </div>
+</header>
+
+<app-auth-modal #authModal></app-auth-modal>

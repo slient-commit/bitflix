@@ -1,0 +1,43 @@
+<app-topbar></app-topbar>
+
+<section class="movie-grid">
+  <app-filters></app-filters>
+</section>
+
+<section class="genre-row" *ngIf="forYouMovies.length > 0">
+  <h2>For You</h2>
+  <div class="scroll-row">
+    <app-card
+      *ngFor="let item of forYouMovies"
+      [item]="item"
+      type="movie"
+      [modal]="movieDetail"
+    ></app-card>
+  </div>
+</section>
+
+<section class="genre-row" *ngFor="let row of genreRows">
+  <h2>{{ capitalize(row.genre.name) }}</h2>
+  <div class="scroll-row">
+    <app-card
+      *ngFor="let item of row.movies"
+      [item]="item"
+      type="movie"
+      [modal]="movieDetail"
+    ></app-card>
+  </div>
+</section>
+
+<section class="movie-grid">
+  <h2>Movies on BitFlix</h2>
+  <div class="grid">
+    <app-card
+      *ngFor="let item of movies"
+      [item]="item"
+      type="movie"
+      [modal]="movieDetail"
+    ></app-card>
+  </div>
+</section>
+
+<app-detail-modal #movieDetail></app-detail-modal>

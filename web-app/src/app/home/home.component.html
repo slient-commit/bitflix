@@ -1,0 +1,116 @@
+<app-topbar></app-topbar>
+<!-- Hero Section -->
+<section *ngIf="!isLoading && heroMovie" class="hero">
+  <div class="hero-bg" [style.backgroundImage]="heroCover"></div>
+  <div class="hero-video" [class.visible]="heroTrailerReady">
+    <div id="hero-yt-player"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>{{ heroMovie.title }}</h1>
+    <p>{{ getMovieGenre(heroMovie) }}</p>
+    <button class="btn" [routerLink]="['/play', 'movie', heroMovie.uid]">
+      Play &#9654;
+    </button>
+    <button class="btn btn-secondary" (click)="openModal(movieDetail, heroMovie)">
+      More Info
+    </button>
+  </div>
+  <button
+    *ngIf="heroTrailerReady"
+    class="mute-toggle"
+    (click)="toggleMute()"
+  >
+    <svg *ngIf="heroMuted" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M11 5L6 9H2v6h4l5 4V5z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="23" y1="9" x2="17" y2="15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+      <line x1="17" y1="9" x2="23" y2="15" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+    <svg *ngIf="!heroMuted" width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M11 5L6 9H2v6h4l5 4V5z" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+</section>
+
+<!-- Continue Watching -->
+<section class="movie-grid" *ngIf="continueWatching.length > 0">
+  <h2>Continue Watching</h2>
+  <div class="scroll-row">
+    <app-card
+      *ngFor="let item of continueWatching"
+      [item]="item"
+      [type]="item.content_type === 'movie' ? 'movie' : 'serie'"
+      [modal]="item.content_type === 'movie' ? movieDetail : serieDetail"
+      [progress]="item.duration > 0 ? (item.progress / item.duration) * 100 : 0"
+    ></app-card>
+  </div>
+</section>
+
+<!-- For You Movies -->
+<section class="movie-grid" *ngIf="forYouMovies.length > 0">
+  <h2>For You - Movies</h2>
+  <div class="scroll-row">
+    <app-card
+      *ngFor="let item of forYouMovies"
+      [item]="item"
+      type="movie"
+      [modal]="movieDetail"
+    ></app-card>
+  </div>
+</section>
+
+<!-- For You Series -->
+<section class="movie-grid" *ngIf="forYouSeries.length > 0">
+  <h2>For You - TV Shows</h2>
+  <div class="scroll-row">
+    <app-card
+      *ngFor="let item of forYouSeries"
+      [item]="item"
+      type="serie"
+      [modal]="serieDetail"
+    ></app-card>
+  </div>
+</section>
+
+<!-- Popular Movies -->
+<section class="movie-grid">
+  <h2>Popular on BitFlix</h2>
+  <div class="scroll-row">
+    <app-card
+      *ngFor="let item of movies"
+      [item]="item"
+      type="movie"
+      [modal]="movieDetail"
+    ></app-card>
+  </div>
+</section>
+
+<!-- Series -->
+<section class="movie-grid">
+  <h2>Series on BitFlix</h2>
+  <div class="scroll-row">
+    <app-card
+      *ngFor="let item of series"
+      [item]="item"
+      type="serie"
+      [modal]="serieDetail"
+    ></app-card>
+  </div>
+</section>
+
+<!-- Genre Rows -->
+<section class="genre-row" *ngFor="let row of genreRows">
+  <h2>{{ capitalize(row.genre.name) }} Movies</h2>
+  <div class="scroll-row">
+    <app-card
+      *ngFor="let item of row.movies"
+      [item]="item"
+      type="movie"
+      [modal]="movieDetail"
+    ></app-card>
+  </div>
+</section>
+
+<app-detail-modal #movieDetail></app-detail-modal>
+<app-serie-detail-modal #serieDetail></app-serie-detail-modal>

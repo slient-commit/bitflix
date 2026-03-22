@@ -1,0 +1,117 @@
+<div class="custom-modal-overlay" *ngIf="visible" (click)="closeModal()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <div class="modal-content">
+      <div class="image-container">
+        <div class="movie-poster">
+          <iframe
+            *ngIf="serie.trailer_yt_id"
+            class="trailer-container"
+            [src]="getTrailerUrl()"
+            allow="autoplay"
+            frameborder="0"
+          ></iframe>
+          <img
+            *ngIf="!serie.trailer_yt_id"
+            [src]="serie.cover_url"
+            [alt]="serie.title"
+          />
+        </div>
+      </div>
+      <h1 class="movie-title">{{ serie.title }}</h1>
+      <div class="movie-details">
+        <div class="movie-meta">
+          <span class="meta-item">{{ serie.release_year }}</span>
+          <span class="meta-dot">&#183;</span>
+          <span class="meta-item">{{ serie.seasons_number }} seasons</span>
+          <span class="meta-dot" *ngIf="serie.duration">&#183;</span>
+          <span class="meta-item" *ngIf="serie.duration">{{ serie.duration }}</span>
+          <span class="meta-dot">&#183;</span>
+          <span class="meta-rating">
+            <svg width="41px" height="18px" viewBox="0 0 41 18.415" xmlns="http://www.w3.org/2000/svg">
+              <g>
+                <linearGradient id="imdb-grad-serie" gradientUnits="userSpaceOnUse" x1="20.5" y1="0" x2="20.5" y2="18.415">
+                  <stop offset="0" style="stop-color:#c8aa31" /><stop offset="1" style="stop-color:#ecd939" />
+                </linearGradient>
+                <path fill="url(#imdb-grad-serie)" d="M41,17.111c0,0.72-0.584,1.304-1.304,1.304H1.304C0.583,18.415,0,17.831,0,17.111V1.304C0,0.584,0.583,0,1.304,0h38.392C40.416,0,41,0.584,41,1.304V17.111z"/>
+                <path fill="#231F1E" d="M7.786,15.452H4.688V2.812h3.097V15.452z M19.271,15.452h-2.643V8.357l-1.279,7.095h-1.913l-1.312-7.095v7.095h-2.79V2.812h3.986l1.036,5.963l0.718-5.963h4.197V15.452z M20.906,15.452V2.812h3.465c2.063,0,2.564,0.204,3.154,0.612c0.589,0.409,0.884,1.036,0.884,1.882v7.651c0,0.788-0.275,1.4-0.827,1.838c-0.55,0.438-1.213,0.657-3.193,0.657H20.906z M25.084,12.8V5.388c0-0.616-0.668-0.559-1.197-0.559v8.49C24.416,13.319,25.084,13.398,25.084,12.8z M32.371,14.793c-0.217-0.094-0.411,0.659-0.411,0.659h-2.558V2.812h3.168v2.894c0.319-0.359,1.209-0.917,2.073-0.877c0.864,0.04,1.992,0.678,1.913,1.738v7.351c0,0.517-0.228,0.925-0.681,1.225c-0.363,0.158-0.674,0.208-1.432,0.208S32.587,14.887,32.371,14.793z M33.44,13.269l0.002-6.367c0-0.311-0.144-0.467-0.432-0.467c-0.293,0-0.44,0.149-0.44,0.45l-0.002,6.384c0,0.312,0.147,0.528,0.44,0.528C33.296,13.797,33.44,13.58,33.44,13.269z"/>
+              </g>
+            </svg>
+            {{ serie.rating }} / 10
+          </span>
+          <span class="badge-hd" *ngIf="isHd()">HD</span>
+        </div>
+        <div class="main-description">
+          <div class="left-description">
+            <p class="movie-description">{{ serie.description }}</p>
+          </div>
+          <div class="right-description">
+            <p class="movie-cast" *ngIf="serie.cast?.length">
+              <span class="label">Cast: </span>
+              <span *ngFor="let actor of serie.cast; let last = last">
+                {{ actor.firstname }} {{ actor.lastname }}<span *ngIf="!last">, </span>
+              </span>
+            </p>
+            <p class="movie-genre" *ngIf="serie.genre?.length">
+              <span class="label">Genres: </span>
+              {{ getSerieGenre() }}
+            </p>
+          </div>
+        </div>
+        <div class="action-buttons" *ngIf="isLoggedIn">
+          <div class="add-to-list-wrapper">
+            <button class="add-list-btn" (click)="toggleListDropdown()">+ My List</button>
+            <div class="list-dropdown" *ngIf="showListDropdown">
+              <div class="list-dropdown-item" *ngFor="let list of userLists" (click)="addToList(list)">
+                {{ list.name }}
+              </div>
+              <div class="list-dropdown-empty" *ngIf="userLists.length === 0">
+                No lists yet. Create one in My Lists.
+              </div>
+            </div>
+          </div>
+          <div class="toast" *ngIf="addedToast">Added to "{{ addedToast }}"</div>
+        </div>
+        <div class="episodes-section">
+          <div class="episodes-header">
+            <h2>Episodes</h2>
+            <select
+              class="bitflix-season-select"
+              *ngIf="serie"
+              (change)="selectSeasonValueChange($event)"
+            >
+              <option *ngFor="let season of getSeasonRange()" [value]="season">
+                Season {{ season }}
+              </option>
+            </select>
+          </div>
+          <div class="episodes-list">
+            <div class="episode-item" *ngFor="let episode of season_episodes">
+              <div class="episode-preview">
+                <img
+                  [src]="getEpisodeCover(episode)"
+                  alt="Episode Preview"
+                  class="preview-image"
+                />
+                <button
+                  class="ep-play-button"
+                  [routerLink]="['/play', 'serie', episode.uid]"
+                  (click)="closeModal()"
+                >
+                  &#9654;
+                </button>
+              </div>
+              <div class="episode-info">
+                <span class="episode-number">{{ episode.episode_number }}</span>
+                <div class="episode-meta">
+                  <h3 class="episode-title">{{ getEpisodeTitle(episode) }}</h3>
+                  <p class="episode-synopsis" *ngIf="episode.synopsis">{{ episode.synopsis }}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="close-button" (click)="closeModal()">&times;</button>
+  </div>
+</div>

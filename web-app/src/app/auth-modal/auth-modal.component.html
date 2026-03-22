@@ -1,0 +1,68 @@
+<div class="modal-overlay" *ngIf="visible" (click)="close()">
+  <div class="modal-container" (click)="$event.stopPropagation()">
+    <button class="close-button" (click)="close()">&times;</button>
+
+    <h2>{{ mode === 'login' ? 'Sign In' : 'Sign Up' }}</h2>
+
+    <div class="error" *ngIf="error">{{ error }}</div>
+
+    <form (ngSubmit)="submit()">
+      <input
+        type="text"
+        [(ngModel)]="username"
+        name="username"
+        placeholder="Username"
+        autocomplete="username"
+      />
+
+      <input
+        type="password"
+        [(ngModel)]="password"
+        name="password"
+        placeholder="Password"
+        autocomplete="current-password"
+      />
+
+      <input
+        *ngIf="mode === 'register'"
+        type="password"
+        [(ngModel)]="confirmPassword"
+        name="confirmPassword"
+        placeholder="Confirm Password"
+        autocomplete="new-password"
+      />
+
+      <!-- Genre picker for registration -->
+      <div class="genre-picker" *ngIf="mode === 'register'">
+        <p class="genre-label">Choose up to 5 genres you like:</p>
+        <div class="genre-grid">
+          <button
+            type="button"
+            *ngFor="let genre of genres"
+            class="genre-chip"
+            [class.selected]="isGenreSelected(genre.id!)"
+            (click)="toggleGenre(genre.id!)"
+          >
+            {{ genre.name }}
+          </button>
+        </div>
+        <p class="genre-count">{{ selectedGenres.length }}/5 selected</p>
+      </div>
+
+      <button type="submit" class="submit-button" [disabled]="loading">
+        {{ loading ? 'Please wait...' : (mode === 'login' ? 'Sign In' : 'Sign Up') }}
+      </button>
+    </form>
+
+    <p class="toggle-text">
+      <span *ngIf="mode === 'login'">
+        New to BitFlix?
+        <a (click)="mode = 'register'; error = ''">Sign up now</a>
+      </span>
+      <span *ngIf="mode === 'register'">
+        Already have an account?
+        <a (click)="mode = 'login'; error = ''">Sign in</a>
+      </span>
+    </p>
+  </div>
+</div>

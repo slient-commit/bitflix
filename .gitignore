@@ -137,3 +137,19 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+.claude/
+scrapper/
+.angular/
+.vscode/
+api/bitflix.db
+api/bitflix.db-shm
+api/bitflix.db-wal
+api/users.db
+api/users.db-shm
+api/users.db-wal
+package-lock.json
+build/
+desktop-app/api/bitflix.db
+desktop-app/api/bitflix.db-shm
+desktop-app/api/bitflix.db-wal

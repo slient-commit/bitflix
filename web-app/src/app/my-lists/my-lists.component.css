@@ -1,0 +1,242 @@
+.my-lists-page {
+  padding: 5rem 2.5rem 2rem;
+  min-height: 100vh;
+}
+
+.my-lists-page h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+}
+
+/* Create list */
+.create-list {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 2rem;
+  max-width: 500px;
+}
+
+.create-list input {
+  flex: 1;
+  padding: 10px 14px;
+  border-radius: 4px;
+  border: 1px solid #444;
+  background: #222;
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.create-list input:focus {
+  border-color: #e50914;
+}
+
+.create-list button {
+  padding: 10px 22px;
+  background: #e50914;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.create-list button:hover:not(:disabled) {
+  background: #f6121d;
+}
+
+.create-list button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Empty state */
+.empty-state {
+  color: #888;
+  font-size: 1.1rem;
+  padding: 2rem 0;
+}
+
+/* List cards */
+.lists-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.list-card {
+  background: #1a1a1a;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: background 0.2s;
+}
+
+.list-card:hover {
+  background: #222;
+}
+
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  cursor: pointer;
+}
+
+.list-info {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.list-name {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.item-count {
+  color: #888;
+  font-size: 0.9rem;
+}
+
+.rename-input {
+  padding: 4px 8px;
+  border-radius: 4px;
+  border: 1px solid #e50914;
+  background: #111;
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 600;
+  outline: none;
+  width: 200px;
+}
+
+.list-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.action-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  opacity: 0.6;
+  transition: opacity 0.2s;
+  display: flex;
+  align-items: center;
+}
+
+.action-btn:hover {
+  opacity: 1;
+}
+
+.action-btn.delete:hover svg path {
+  stroke: #e50914;
+}
+
+.chevron {
+  color: #888;
+  font-size: 0.75rem;
+  transition: transform 0.2s;
+  margin-left: 4px;
+}
+
+.chevron.open {
+  transform: rotate(180deg);
+}
+
+/* Expanded items */
+.list-items {
+  padding: 0 20px 16px;
+}
+
+.empty-items {
+  color: #666;
+  font-size: 0.95rem;
+  padding: 8px 0;
+}
+
+.scroll-row {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.scroll-row::-webkit-scrollbar {
+  display: none;
+}
+
+.item-card {
+  flex: 0 0 150px;
+  width: 150px;
+}
+
+.poster-wrapper {
+  position: relative;
+  cursor: pointer;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.poster-wrapper img {
+  width: 100%;
+  aspect-ratio: 2/3;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.2s;
+}
+
+.poster-wrapper:hover img {
+  transform: scale(1.05);
+}
+
+.content-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(0, 0, 0, 0.75);
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
+.item-info {
+  padding: 6px 2px;
+}
+
+.item-info h4 {
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin: 0 0 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.item-info h4:hover {
+  color: #e50914;
+}
+
+.remove-btn {
+  background: none;
+  border: none;
+  color: #888;
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0;
+  transition: color 0.2s;
+}
+
+.remove-btn:hover {
+  color: #e50914;
+}

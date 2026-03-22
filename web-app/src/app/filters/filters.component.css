@@ -1,0 +1,71 @@
+.filter-container {
+  max-width: 1200px; /* Adjusted for horizontal layout */
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #1f1f1f;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.filter-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 24px;
+  color: #e50914; /* Netflix red */
+}
+
+.filter-row {
+  display: flex;
+  align-items: center; /* Align items vertically in the center */
+  gap: 20px; /* Space between filter groups */
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* Allow each group to take equal space */
+}
+
+.filter-group label {
+  font-size: 14px;
+  margin-bottom: 5px;
+}
+
+.filter-group input,
+.filter-group select {
+  padding: 10px;
+  font-size: 14px;
+  border: none;
+  border-radius: 4px;
+  background-color: #333;
+  color: #fff;
+}
+
+.filter-group input::placeholder,
+.filter-group select option {
+  color: #ccc;
+}
+
+.filter-group select {
+  appearance: none; /* Remove default arrow */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right: 30px;
+}
+
+.filter-button {
+  padding: 10px 20px;
+  font-size: 16px;
+  color: #fff;
+  background-color: #e50914;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  flex-shrink: 0; /* Prevent button from shrinking */
+}
+
+.filter-button:hover {
+  background-color: #b81d24;
+}
